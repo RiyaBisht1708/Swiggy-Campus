@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-22T06:22:36Z",
+  "generatedOnPlatform": "darwin",
+  "projectType": "webapp",
+  "setup": [
+    {
+      "command": "npm",
+      "args": [
+        "ci"
+      ],
+      "timeoutSeconds": 600
+    }
+  ],
+  "assertions": [
+    {
+      "name": "production-build",
+      "kind": "process",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "npm",
+      "args": [
+        "test"
+      ],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "dev-home-route",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "localhost",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
+      "url": "http://localhost:5174/",
+      "verificationMethod": "http-status",
+      "expected": "200",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "dev-mcp-status-route",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": [
+        "run",
+        "dev",
+        "--",
+        "--host",
+        "localhost",
+        "--port",
+        "5174",
+        "--strictPort"
+      ],
+      "url": "http://localhost:5174/api/mcp/status",
+      "verificationMethod": "output-contains",
+      "expected": "foodAuthenticated",
+      "timeoutSeconds": 120
+    },
+    {
+      "name": "production-mcp-status-route",
+      "kind": "http-probe",
+      "startCommand": "npm",
+      "startArgs": [
+        "run",
+        "serve"
+      ],
+      "url": "http://localhost:4173/api/mcp/status",
+      "verificationMethod": "output-contains",
+      "expected": "foodAuthenticated",
+      "timeoutSeconds": 180
+    }
+  ]
+}

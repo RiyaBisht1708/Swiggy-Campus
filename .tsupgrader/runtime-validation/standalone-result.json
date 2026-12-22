@@ -1,0 +1,240 @@
+{
+  "planHash": "e012441e5854b2985784e419c3c6c601c771cc2df87fe43bcca84bcda63a44d4",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-22T09:12:38.2969680Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 2400,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E swiggy-campus@0.1.0 build\n\u003E tsc --noEmit \u0026\u0026 vite build\n\nvite v6.4.6 building for production...\ntransforming...\n\u2713 1595 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.75 kB \u2502 gzip:   0.43 kB\ndist/assets/index-tm-yjxpk.css   60.02 kB \u2502 gzip:  12.10 kB\ndist/assets/index-Be04aBHq.js   396.76 kB \u2502 gzip: 112.50 kB\n\u2713 built in 898ms\n",
+        "durationMs": 3638
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\n\u003E swiggy-campus@0.1.0 test\n\u003E vitest run\n\n[swiggy-mcp] Google Geocoding key configured: yes\n\n RUN  v3.2.7 /Users/riya/Downloads/swiggy-campus\n\n \u2713 src/services/mcp.test.ts (11 tests) 7ms\n \u2713 src/services/partyFood.test.ts (11 tests) 5ms\n \u2713 server/mcp.test.mjs (19 tests) 15ms\n\n Test Files  3 passed (3)\n      Tests  41 passed (41)\n   Start at  14:42:37\n   Duration  328ms (transform 157ms, setup 0ms, collect 232ms, tests 27ms, environment 0ms, prepare 200ms)\n\n",
+        "durationMs": 860,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 41,
+          "testsPassed": 41,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "dev-home-route",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022 /\u003E\n    \u003Ctitle\u003ESwiggy Campus \u2014 Celebrations \u0026 Meal Planning\u003C/title\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.googleapis.com\u0022 /\u003E\n    \u003Clink rel=\u0022preconnect\u0022 href=\u0022https://fonts.gstatic.com\u0022 crossorigin /\u003E\n    \u003Clink\n      href=\u0022https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700\u0026family=Plus\u002BJakarta\u002BSans:wght@600;700;800\u0026display=swap\u0022\n      rel=\u0022stylesheet\u0022\n    /\u003E\n  \u003C/head\u003E\n  \u003Cbody\u003E\n    \u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\n    \u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx?t=1797930751210\u0022\u003E\u003C/script\u003E\n  \u003C/body\u003E\n\u003C/html\u003E\n",
+        "durationMs": 81
+      },
+      {
+        "name": "dev-mcp-status-route",
+        "kind": "http-probe",
+        "verificationMethod": "output-contains",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022mode\u0022:\u0022demo\u0022,\u0022foodAuthenticated\u0022:false,\u0022dineoutAuthenticated\u0022:false}",
+        "durationMs": 72
+      },
+      {
+        "name": "production-mcp-status-route",
+        "kind": "http-probe",
+        "verificationMethod": "output-contains",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022mode\u0022:\u0022demo\u0022,\u0022foodAuthenticated\u0022:false,\u0022dineoutAuthenticated\u0022:false}",
+        "durationMs": 75
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "/usr/local/bin/npm",
+        "args": [
+          "ci"
+        ],
+        "cwd": "/Users/riya/Downloads/swiggy-campus",
+        "env": {},
+        "prependPath": [],
+        "platform": "darwin",
+        "nodeExecutable": "/usr/local/bin/node",
+        "nodeVersion": "v22.20.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/local/bin/npm",
+        "packageManagerVersion": "10.9.3",
+        "cleanup": {
+          "RootProcessId": 57382,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "/usr/local/bin/npm",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "/Users/riya/Downloads/swiggy-campus",
+        "env": {},
+        "prependPath": [],
+        "platform": "darwin",
+        "nodeExecutable": "/usr/local/bin/node",
+        "nodeVersion": "v22.20.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/local/bin/npm",
+        "packageManagerVersion": "10.9.3",
+        "cleanup": {
+          "RootProcessId": 57428,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "/usr/local/bin/npm",
+        "args": [
+          "test"
+        ],
+        "cwd": "/Users/riya/Downloads/swiggy-campus",
+        "env": {},
+        "prependPath": [],
+        "platform": "darwin",
+        "nodeExecutable": "/usr/local/bin/node",
+        "nodeVersion": "v22.20.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/local/bin/npm",
+        "packageManagerVersion": "10.9.3",
+        "cleanup": {
+          "RootProcessId": 57591,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "dev-home-route",
+        "resolvedExecutable": "/usr/local/bin/npm",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "localhost",
+          "--port",
+          "5174",
+          "--strictPort"
+        ],
+        "cwd": "/Users/riya/Downloads/swiggy-campus",
+        "env": {},
+        "prependPath": [],
+        "platform": "darwin",
+        "nodeExecutable": "/usr/local/bin/node",
+        "nodeVersion": "v22.20.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/local/bin/npm",
+        "packageManagerVersion": "10.9.3",
+        "cleanup": {
+          "RootProcessId": 57641,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "dev-mcp-status-route",
+        "resolvedExecutable": "/usr/local/bin/npm",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "localhost",
+          "--port",
+          "5174",
+          "--strictPort"
+        ],
+        "cwd": "/Users/riya/Downloads/swiggy-campus",
+        "env": {},
+        "prependPath": [],
+        "platform": "darwin",
+        "nodeExecutable": "/usr/local/bin/node",
+        "nodeVersion": "v22.20.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/local/bin/npm",
+        "packageManagerVersion": "10.9.3",
+        "cleanup": {
+          "RootProcessId": 57642,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "production-mcp-status-route",
+        "resolvedExecutable": "/usr/local/bin/npm",
+        "args": [
+          "run",
+          "serve"
+        ],
+        "cwd": "/Users/riya/Downloads/swiggy-campus",
+        "env": {},
+        "prependPath": [],
+        "platform": "darwin",
+        "nodeExecutable": "/usr/local/bin/node",
+        "nodeVersion": "v22.20.0",
+        "packageManager": "npm",
+        "packageManagerExecutable": "/usr/local/bin/npm",
+        "packageManagerVersion": "10.9.3",
+        "cleanup": {
+          "RootProcessId": 57644,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
